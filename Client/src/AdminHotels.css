@@ -1,0 +1,374 @@
+/* Global Reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Admin Container – Match hotel-container */
+.admin-container {
+  max-height: 400px;
+  max-width: 1100px;
+  margin: 80px auto 0 auto;
+  padding: 32px 24px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Title – Match hotel-title */
+.admin-title {
+  font-size: 2rem;
+  color: #1976d2;
+  font-weight: bold;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Back Button – Match hotel-btn */
+.admin-back-btn {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  padding: 8px 24px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+
+.admin-back-btn:hover {
+  background: #1565c0;
+}
+
+/* Add Hotel Form – New Section */
+.admin-form {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+
+.admin-form input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  flex: 1;
+  min-width: 150px;
+  max-width: 280px;
+  transition: border 0.2s;
+}
+
+.admin-form input:focus {
+  border-color: #1976d2;
+  outline: none;
+}
+
+.admin-form button {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.admin-form button:hover {
+  background: #1565c0;
+}
+
+/* Hotel List – Match hotel-list */
+.admin-hotel-list {
+  
+  max-height: 500px; /* Adjust as needed */
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: flex-start;
+  margin-top: 24px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding-right: 12px;
+  scrollbar-color: #1976d2 #e0eafc;
+  scrollbar-width: thin;
+}
+
+.admin-hotel-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-hotel-list::-webkit-scrollbar-track {
+  background: #e0eafc;
+  border-radius: 10px;
+}
+
+.admin-hotel-list::-webkit-scrollbar-thumb {
+  background: #1976d2;
+  border-radius: 10px;
+}
+
+/* Hotel Card – Match hotel-card */
+.admin-hotel-card {
+  background: #f9f9f9;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.08);
+  width: calc(33.333% - 22px);
+  min-width: 280px;
+  max-width: 340px;
+  box-sizing: border-box;
+  padding: 24px 18px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.admin-hotel-card:hover {
+  box-shadow: 0 8px 32px rgba(25, 118, 210, 0.18);
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* Image */
+.admin-hotel-image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+/* Name */
+.admin-hotel-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1976d2;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+/* Location */
+.admin-hotel-location {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+/* Price */
+.admin-hotel-price {
+  font-size: 1.1rem;
+  color: #388e3c;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* Delete Button */
+.admin-delete-btn {
+  background: #f44336;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.admin-delete-btn:hover {
+  background: #d32f2f;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-container {
+    margin: 60px 16px 0;
+    padding: 24px;
+  }
+
+  .admin-title {
+    font-size: 1.6rem;
+  }
+
+  .admin-form {
+    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .admin-form input,
+  .admin-form button {
+    min-width: 100%;
+    max-width: none;
+  }
+
+  .admin-hotel-list {
+    max-height: 600px;
+    gap: 20px;
+  }
+
+  .admin-hotel-card {
+    width: 100%;
+  }
+}
+/* === Windows-Style Modal === */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+  background: #fff;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: scaleIn 0.2s ease-out;
+}
+
+/* Title Bar (Windows Style) */
+.modal-titlebar {
+  background: #000080; /* Classic Windows blue */
+  color: white;
+  padding: 12px 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-titlebar .title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-titlebar .controls {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-titlebar .btn-close {
+  background: #e81123;
+  color: white;
+  border: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.modal-titlebar .btn-minimize,
+.modal-titlebar .btn-maximize {
+  background: #7f7f7f;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Modal Body */
+.modal-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-body input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 100%;
+  transition: border 0.2s;
+}
+
+.modal-body input:focus {
+  border-color: #1976d2;
+  outline: none;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #eee;
+  background: #f9f9f9;
+}
+
+.modal-footer button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.modal-footer button.btn-cancel {
+  background: #666;
+  color: white;
+}
+
+.modal-footer button.btn-save {
+  background: #1976d2;
+  color: white;
+}
+
+.modal-footer button:hover {
+  opacity: 0.9;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
